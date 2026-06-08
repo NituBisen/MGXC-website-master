@@ -1,0 +1,269 @@
+.main-hero {
+  min-height: 100vh;
+  max-width: 100%;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-image: url("../assets/hero/hero-bg.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.hero-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.hero-wrapper {
+  max-width: 1280px;
+  text-align: center;
+}
+
+/* Badge */
+.hero-badge {
+  display: inline-block;
+  padding: 8px 25px;
+  border: 1px solid #ffcc66;
+  border-radius: 100px;
+  font-family: Montserrat;
+  font-weight: 500;
+  font-size: 14px;
+  text-transform: uppercase;
+  color: #ffcc66;
+  background: linear-gradient(134.27deg, #222325 0%, #151515 105.36%);
+  margin-bottom: 28px;
+}
+
+/* Heading */
+.hero-title {
+  font-family: Montserrat;
+  font-weight: 700;
+  font-size: 60px;
+  line-height: 120%;
+  text-align: center;
+  margin-bottom: 22px;
+  color: #FFFFFF;
+  max-width: 1066px;
+}
+
+.hero-title span {
+  color: #FFFFFFCC;
+}
+
+/* Description */
+.hero-description {
+  font-family: Poppins;
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 150%;
+  text-align: center;
+  color: #FFFFFFCC;
+  max-width: 682px;
+  margin: 0 auto 18px;
+}
+
+/* =======================
+   BUTTON SECTION
+======================= */
+
+.hero-button {
+  display: flex;
+  justify-content: center;
+  gap: 99px;
+  background: #191A1B;
+  border: 1px solid #363636;
+  padding: 5px 10px;
+  max-width: 620px;
+  margin: auto;
+  border-radius: 30px;
+}
+
+.btn-text {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 10px 20px;
+  border-radius: 30px;
+}
+
+.p-text {
+  justify-content: baseline;
+  font-family: Poppins;
+  font-weight: 600;
+  font-size: 14px;
+  color: #FFFFFF;
+}
+
+.btn-primary {
+  background: #FFCC66;
+  color: #151515;
+  padding: 12px 26px;
+  border-radius: 100px;
+  font-family: Poppins;
+  font-weight: 600;
+  font-size: 14px;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+}
+
+/* Note */
+.hero-note {
+  font-family: Inter;
+  font-size: 15px;
+  color: #888888;
+  margin-top: 20px;
+  margin-bottom: 70px;
+}
+
+.hero-note span {
+  color: #FFCC66;
+}
+
+/* =======================
+   FLOATING VISUALS (UNCHANGED)
+======================= */
+
+.hero-visuals {
+  position: relative;
+  width: 100%;
+  max-width: 1340px;
+  height: 380px;
+  margin-top: 100px;
+}
+
+.visual {
+  position: absolute;
+  user-select: none;
+  pointer-events: none;
+}
+
+.visual img,
+.visual {
+  max-width: 100%;
+  height: auto;
+}
+
+.visual.left {
+  left: 0;
+  top: -140px;
+  width: 315px;
+}
+
+.visual.center {
+  left: 42%;
+  top: -2%;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.visual.right {
+  right: 0;
+  top: -190px;
+  width: 297px;
+}
+
+/* =======================
+   RESPONSIVE
+======================= */
+
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 32px;
+  }
+
+  .hero-description {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 550px) {
+
+  .hero-wrapper {
+    margin-bottom: 220px;
+  }
+
+  .hero-button {
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .h-icon{
+    margin-top:8px;
+  }
+
+  .btn-text {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .btn-primary {
+    width: 100%;
+    max-width: 220px;
+    text-align: center;
+  }
+
+
+  .p-text {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 550px) {
+
+  /* Bring visuals closer to the section above */
+  .hero-visuals {
+    height: 260px;      /* tighter than before */
+    margin-top: -180px;      /* remove remaining gap */
+  }
+
+  .visual.left {
+    width: 80px;
+    top: 0px;         /* pulled up */
+    left: 0%;
+  }
+
+  .visual.center {
+    width: 60px !important;
+    top: 20px;          /* pulled up */
+    left: 40%;
+    transform: translateX(-50%);
+  }
+
+  .visual.right {
+    width: 75px;
+    top: -50px;          /* pulled up */
+    right: 0%;
+  }
+}
+
+@media (max-width: 768px) {
+
+  .hero-visuals {
+    height: 260px;
+  }
+
+  .visual.left {
+    width: 140px;
+    top: -40px;
+  }
+
+  .visual.center {
+    width: 120px !important;
+  }
+
+  .visual.right {
+    width: 130px;
+    top: -80px;
+  }
+}

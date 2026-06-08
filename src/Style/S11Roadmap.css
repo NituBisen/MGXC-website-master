@@ -1,0 +1,273 @@
+/* ===========================
+   ROADMAP BASE
+============================= */
+
+.roadmap-section {
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #fff;
+  font-family: 'Montserrat', sans-serif;
+  background: transparent;
+}
+
+.roadmap-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.roadmap-tag {
+  border: 1px solid #d4af37;
+  padding: 4px 70px;
+  border-radius: 20px;
+  font-size: 14px;
+  color: #d4af37;
+  letter-spacing: 2px;
+  margin-bottom: 14px;
+  display: inline-block;
+}
+
+.roadmap-heading {
+  font-size: 48px;
+  line-height: 1.2;
+}
+
+/* ==================
+   VIDEO CONTAINER
+============================ */
+
+.video-container {
+  position: relative;
+  width: 100%;
+  max-width: 1270px;
+  height: 650px;
+  border-radius: 35px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  clip-path: polygon(
+    44% 3%, 100% 3%, 100% 35%, 100% 70%, 
+    100% 100%, 68% 100%, 66% 97%, 
+    0 97%, 0 0, 40% 0
+  );
+}
+
+.video-container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 4px;
+  background: linear-gradient(90deg, #e2e1df, #fcf6ba, #aa771c);
+  border-radius: 35px;
+  z-index: -2;
+}
+
+.video-container::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  background: #1e1d1d;
+  border-radius: 35px;
+  z-index: -1;
+}
+
+.bg-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.7;
+}
+
+/* =================
+   CARD WRAPPER
+============================ */
+
+.overlay-content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.cards-wrapper {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.card-slot {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+/* =================
+   ROADMAP CARD
+========================= */
+
+.roadmap-card {
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.6s ease, filter 0.6s ease;
+}
+
+.roadmap-card.active {
+  width: 510px;
+  z-index: 5;
+  filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.25));
+  transform: scale(1.02);
+}
+
+.roadmap-card.inactive {
+  width: 350px;
+  margin-top: 80px;
+  opacity: 0.6;
+  filter: grayscale(0.4);
+}
+
+/* ======================
+   INLINE SVG
+============================= */
+
+.card-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: height 0.6s ease;
+}
+
+/* =====================
+   CARD CONTENT
+========================= */
+
+.card-inner {
+  padding: 14px 20px;
+  box-sizing: border-box;
+  color: #fff;
+}
+
+.card-topest {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.card-top {
+  border: 1px solid #d4af37;
+  padding: 2px 12px;
+  border-radius: 20px;
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.phase-text {
+  color: #d4af37;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.month-text {
+  font-size: 13px;
+  color: #eee;
+}
+
+.card-title {
+  font-size: 18px;
+  margin: 10px 0 12px;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.card-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.card-list li {
+  font-size: 14px;
+  color: #ccc;
+  display: flex;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.card-list li::before {
+  content: "•";
+  color: #dfdbcf;
+  margin-right: 8px;
+  font-size: 20px;
+}
+
+/* =======================
+   MOBILE & TABLET FIXES
+=================================== */
+
+@media (max-width: 992px) {
+
+  .video-container {
+    height: auto;
+    padding: 10px;
+    clip-path: none;
+  }
+
+  /* 🔥 FIX: remove vertical centering & top gap */
+  .overlay-content {
+    align-items: flex-start;
+    padding-top: 10px;
+  }
+
+  /* 🔥 FIX: uniform spacing between ALL cards */
+  .cards-wrapper {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  /* 🔥 FIX: remove inactive offset in stacked layout */
+  .roadmap-card.inactive {
+    margin-top: 0;
+  }
+
+  .roadmap-card.active,
+  .roadmap-card.inactive {
+    width: 90vw;
+    height: auto;
+    opacity: 1;
+    filter: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .roadmap-heading {
+    font-size: 24px;
+  }
+
+  .roadmap-card.active::after {
+    inset: 14px;
+    border-radius: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .roadmap-section {
+    padding: 40px 12px;
+  }
+
+  .roadmap-heading {
+    font-size: 22px;
+  }
+
+  .roadmap-tag {
+    padding: 4px 36px;
+    font-size: 12px;
+  }
+}
